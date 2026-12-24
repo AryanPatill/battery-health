@@ -3,10 +3,10 @@
 How worn is a lithium-ion battery? This project estimates it from part of one charge, without a full discharge test, and
 forecasts when the battery reaches the end of its life. It was tested on three public datasets.
 
-![The demo: a drawn cell that loses capacity as it ages, with the model's estimate](figures/demo.png)
+[![The demo: a drawn cell that loses capacity as it ages, with the model's estimate](figures/demo.png)](https://aryanpatill.github.io/battery-health/demo/)
 
-**Try the demo:** download this repository and open `demo/index.html` in a browser. Nothing needs to be installed. Age a
-real cell, then try to beat the model at guessing how much capacity is left.
+**[Try the demo](https://aryanpatill.github.io/battery-health/demo/)**: age a real cell, then try to beat the model at guessing how much
+capacity is left. It also works offline: download this repository and open `demo/index.html`.
 
 ## Results
 
