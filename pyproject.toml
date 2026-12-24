@@ -1,0 +1,16 @@
+[project]
+name = "battery-health"
+version = "0.1.0"
+description = "Lithium-ion battery state of health estimation from partial charge curves (Oxford Battery Degradation Dataset 1)"
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["F", "E7", "E9", "W", "I"]
+ignore = ["E731", "E741"]

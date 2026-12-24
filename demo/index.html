@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battery health from part of a charge</title>
+<meta name="description" content="Estimating lithium-ion battery health and remaining life from part of one charge, tested on cells the model never saw.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#bat">Skip to content</a>
+<header class="top"><div class="wrap">
+  <p>Battery health</p>
+  <nav aria-label="On this page"><a href="#bat">Age it</a><a href="#game">Play</a><a href="#findings">Results</a><a href="#limits">Limits</a></nav>
+</div></header>
+
+<main>
+<section id="bat" aria-labelledby="h-bat">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1 id="h-bat">Age a real battery</h1>
+        <p class="lead">Eight cells were charged and emptied thousands of times in an Oxford laboratory. From part of one charge, a model trained on the other seven estimates how much capacity a cell has left.</p>
+      </div>
+      <p class="big"><b id="b-big"></b><span>% of the rated capacity, measured</span></p>
+    </div>
+
+    <div class="cell" id="b-cell">
+      <div class="foil">
+        <p class="print" id="b-name"></p>
+        <div class="gauge"><div class="fill"></div><div class="lost"></div><div class="pin"><b>Model says <span id="b-est"></span></b></div></div>
+        <p class="under"><span>Measured <span id="b-real"></span></span><span>Lost <span id="b-lost"></span></span></p>
+      </div>
+      <i class="tab cu"></i><i class="tab al"></i>
+    </div>
+
+    <div class="ctl">
+      <button type="button" id="b-play" class="main">Age it</button>
+      <input type="range" id="b-seek" min="0" step="1" value="0" aria-label="Age of the cell">
+      <span class="clock" id="b-clock"></span>
+    </div>
+    <form><div id="b-cells" class="seg" role="radiogroup" aria-label="Cell"></div></form>
+
+    <div class="duo">
+      <div>
+        <h3>What the model sees</h3>
+        <p class="sub">Charge taken in at each voltage. Solid: now. Dashed: when new. Shaded: the part the model reads.</p>
+        <svg id="b-curve" role="img" aria-label="Charge taken in at each voltage for the chosen age, over the same curve when the cell was new. The peak shrinks and moves as the cell ages."></svg>
+      </div>
+      <div>
+        <h3 id="b-err" aria-live="off"></h3>
+        <p class="sub" id="b-err2"></p>
+        <svg id="b-fade" role="img" aria-label="Measured health, model estimate and cycle-count guess over the life of the cell"></svg>
+        <p class="sub">Line: the model. Black dots: measured. Dotted: a guess from the cycle count. Click the chart to jump to an age.</p>
+      </div>
+    </div>
+    <p class="note">These are laboratory charges that take about 18 hours; a normal car charge is faster and blurs the curve. <span id="b-src"></span></p>
+    <p class="note">The colours are real: graphite, the negative electrode of these cells, turns blue, red and then gold as it takes in lithium (<a href="https://publikationen.bibliothek.kit.edu/1000186261">Bolsinger et al.</a>). The battery itself is a drawing; only the widths are data.</p>
+  </div>
+</section>
+
+<section id="game" class="dark" aria-labelledby="h-game">
+  <div class="wrap">
+    <h2 id="h-game">Can you beat the model?</h2>
+    <p class="lead">Here is one charge from an unknown cell. Guess how much capacity is left. You see the whole curve; the model reads only the shaded part and the temperature. Tip: the lower the peak, the more worn the cell.</p>
+    <div class="play">
+      <div>
+        <p class="sub" style="color:var(--mute-d)">Solid: the unknown cell now. Dashed: the same cell when new.</p>
+        <svg id="g-curve" role="img"></svg>
+      </div>
+      <div>
+        <p class="guess"><label for="g-seek">Your guess</label><output id="g-out" for="g-seek"></output></p>
+        <input type="range" id="g-seek" min="60" max="100" step="0.5" value="85">
+        <div class="row"><button type="button" id="g-check" class="main">Check my guess</button><button type="button" id="g-next" class="main" hidden>Next cell</button></div>
+        <div class="scale" id="g-scale" aria-hidden="true"></div>
+        <p id="g-say" aria-live="polite"></p>
+        <table class="rounds" id="g-table" hidden></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="findings">
+<section class="find" aria-labelledby="h-b1">
+  <div class="wrap">
+    <div class="txt"><h2 id="h-b1">The shape of the charge more than halves the error of counting cycles</h2><div id="b1-text"></div></div>
+    <div class="fig" id="b1-chart"></div>
+  </div>
+</section>
+<section class="find" aria-labelledby="h-b2">
+  <div class="wrap">
+    <div class="txt"><h2 id="h-b2">The end of life can be forecast early, but only roughly</h2><div id="b2-text"></div></div>
+    <div class="fig" id="b2-chart"></div>
+  </div>
+</section>
+<section class="find" aria-labelledby="h-b3">
+  <div class="wrap">
+    <div class="txt"><h2 id="h-b3">The method works on another battery type. The trained model does not.</h2><div id="b3-text"></div></div>
+    <div class="fig" id="b3-chart"></div>
+  </div>
+</section>
+<section class="find" aria-labelledby="h-b4">
+  <div class="wrap">
+    <div class="txt"><h2 id="h-b4">The same battery, used differently, can fool the model</h2><div id="b4-text"></div></div>
+    <div class="fig" id="b4-chart"></div>
+  </div>
+</section>
+</div>
+
+<section id="limits" class="dark" aria-labelledby="h-blim">
+  <div class="wrap">
+    <h2 id="h-blim">How it was tested, and where it stops</h2>
+    <div class="four">
+      <p><strong>Always a new cell</strong> The model is trained on all cells but one and scored on that one, until every cell has had its turn. The voltage range, the smoothing and the model strength are chosen using the training cells only. The list of options to choose from was drawn up after looking at all eight cells, so the result is slightly optimistic.</p>
+      <p><strong>Rules before results</strong> The tests on the second and third dataset, with their pass limits, were written and committed to git before any result existed (in the development history, which is not public). Two parts of the last finding were added afterwards, with their limits: training on three uses at once, and the range that follows the peak. A separate review asked for the second one and had already seen a part of its result.</p>
+      <p><strong>Few cells</strong> The first two findings rest on eight cells of one type at one temperature. That is enough to compare methods, but not to promise an accuracy for other batteries. The forecast ranges are not calibrated: eight cells cannot show that.</p>
+      <p><strong>Not run</strong> A test at other temperatures was planned and not run. The random-use and satellite-use cells of the third dataset were left out, because their capacity was measured in another way. Whole battery packs and real vehicles are outside this study.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap four">
+  <div><h3>Author</h3><p>Aryan Patil</p><h3>Rebuild the numbers on this page</h3><p>Follow README.md. The last step is <code>.venv\Scripts\python.exe -m scripts.build_demo</code></p></div>
+  <div><h3>Data</h3><p>Oxford Battery Degradation Dataset 1 (University of Oxford), the CS2 cells of the CALCE Battery Research Group (University of Maryland), and the XJTU battery dataset (Xi'an Jiaotong University, CC BY 4.0).</p></div>
+</div></footer>
+<noscript><p class="wrap">The charts need JavaScript.</p></noscript>
+<script src="data.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# SHA-256 of the Oxford outputs before CALCE CS2 work (recorded 2026-12-23, phase 1 start)
+# Check with: sha256sum -c docs/cs2_baseline_sha256.txt (from the project root)
+7a057dbb5099acc7ee2a3ef4a3cc45097b931a6126c4a0312b19e5889292ea95 *data/processed/checkpoints.parquet
+58fd1aff5b63fbbda8c0a53a3050c31b69e69136660243c44f52ced0dfa50d15 *data/processed/curves.parquet
+a317ea9e03a1b74930518553944f668a3d19cc5edf10ce956fa32d9443b9bb84 *data/processed/data_quality.csv
+d23bcb0f3c7f643a0417cd7fc5ee45413ae67ab8b6fcd483ba48ed2748b39ec2 *data/processed/loco_predictions.parquet
+9934712f760259577f29ab8082871a3f00b9f134c89f9f68f9af846a741fd7c3 *data/processed/results.json
+168f5218f166e95e3ff4c6df269875d0c77cb0a9409515d96a9b0a8cb07419df *figures/rul_fan_chart.png
+9853d5aa4ad3a28160521704da68ed3343d40cf8621121077e43596c9a21c96b *figures/soh_estimate_loco.png
+4dd3a757f42ef38802d5bf3ce142775e7a495a2cb902b00e7ef6c0034df5a6a7 *figures/window_robustness.png
+d9760f8e9fbe94d557fa5ad1e8306420730e5ae555faf5448031bacba719af92 *docs/results_tables.md

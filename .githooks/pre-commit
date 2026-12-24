@@ -1,0 +1,11 @@
+#!/bin/sh
+# Blocks commits that contain secrets, credentials, large files or generated data.
+# Enable once per clone: git config core.hooksPath .githooks
+if [ -x .venv/Scripts/python.exe ]; then
+  PYTHON=.venv/Scripts/python.exe
+elif [ -x .venv/bin/python ]; then
+  PYTHON=.venv/bin/python
+else
+  PYTHON=python
+fi
+exec "$PYTHON" scripts/check_secrets.py --staged
