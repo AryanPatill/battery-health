@@ -1,6 +1,6 @@
 # CALCE articles to cite
 
-Status: the project owner chose the three articles below on 2026-12-23. They are cited in `README.md`.
+Status: the project owner chose the three articles below on 2026-12-23. They are cited in `docs/full_report.md`.
 
 The CALCE data page asks publications to cite the CALCE database and "at least 3 articles referenced by CALCE and/or
 other contributors to this data collective". The data page links to CALCE's own list of battery publications,

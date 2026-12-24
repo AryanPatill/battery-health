@@ -1,6 +1,6 @@
 """Build demo/data.js, the numbers behind demo/index.html, from the pipeline results.
 
-Run after all pipelines (README.md lists them):
+Run after all pipelines (docs/full_report.md lists them):
     .venv\\Scripts\\python.exe -m scripts.build_demo
 Nothing is refitted here. dQ/dV curves are drawn with the project's own feature code.
 The data is a script, not JSON, so the page also opens straight from the folder.
